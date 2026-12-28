@@ -9,7 +9,7 @@ export const profile = {
   github: "https://github.com/open-tech-stack",
   site: "https://opennumeric.com",
   photo: "/images/profile.jpg",
-  cutout: "/images/profile-full.webp",
+  cutout: "/images/profile-bust.webp",
   phones: ["+226 61 78 03 91", "+226 65 03 37 42"],
   whatsapp: "22661780391",
   cv: { fr: "/cv/Nestor-COMPAORE-CV-FR.pdf", en: "/cv/Nestor-COMPAORE-CV-EN.pdf" },

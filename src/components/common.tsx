@@ -6,13 +6,15 @@ import { profile } from "@/lib/data";
 import { useApp } from "@/lib/store";
 import { openMail, telUrl, mailtoUrl } from "@/lib/contact";
 
-/** Full-body cut-out portrait. Size it with a height class (e.g. h-[480px]); width follows the ratio. */
-export function Photo({ className = "", alt }: { className?: string; alt?: string }) {
+/** Bust portrait set inside a shape so it never looks cropped. Size the frame with className (width + aspect). */
+export function Photo({ className = "", alt, shape = "arch" }: { className?: string; alt?: string; shape?: "arch" | "round" | "soft" }) {
+  const sh = shape === "arch" ? "rounded-t-[999px] rounded-b-[2rem]" : shape === "round" ? "rounded-full" : "rounded-[2rem]";
   return (
-    <span className={`block w-fit ${className}`}>
-      <span aria-hidden className="pointer-events-none absolute -bottom-1 left-1/2 h-5 w-[130%] -translate-x-1/2 rounded-[50%] bg-black/45 blur-lg" />
+    <span className={`relative block aspect-[4/5] overflow-hidden border border-accent/50 shadow-[0_0_60px_-12px_var(--accent)] ${sh} ${className}`}>
+      <span aria-hidden className="absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_30%,color-mix(in_srgb,var(--accent)_55%,transparent),transparent),linear-gradient(180deg,color-mix(in_srgb,var(--accent)_28%,var(--bg)),color-mix(in_srgb,var(--accent2)_30%,var(--bg)))]" />
+      <span aria-hidden className="absolute inset-0 opacity-25 [background-image:radial-gradient(var(--fg)_1px,transparent_1px)] [background-size:14px_14px]" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={profile.cutout} alt={alt ?? profile.name} width={404} height={1362} className="relative h-full w-auto [filter:drop-shadow(0_14px_22px_rgba(0,0,0,.4))]" draggable={false} />
+      <img src={profile.cutout} alt={alt ?? profile.name} width={399} height={469} className="absolute bottom-0 left-1/2 h-[92%] w-auto max-w-none -translate-x-1/2" draggable={false} />
     </span>
   );
 }

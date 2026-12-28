@@ -6,7 +6,7 @@ import { useApp } from "@/lib/store";
 function seed(s: string) {
   let h = 7;
   for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  return (n: number) => ((Math.sin(h + n * 12.9898) * 43758.5453) % 1 + 1) % 1;
+  return (n: number) => Math.round((((Math.sin(h + n * 12.9898) * 43758.5453) % 1 + 1) % 1) * 1000) / 1000;
 }
 
 /** Illustrative UI mockup (SVG, themed with CSS vars). kind: 0 dashboard, 1 list/cards, 2 form. */
