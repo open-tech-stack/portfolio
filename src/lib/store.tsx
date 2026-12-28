@@ -26,7 +26,7 @@ const KEY = "ncp-prefs-v1";
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [lang, setLangS] = useState<Lang>("fr");
-  const [tpl, setTplS] = useState<TemplateId>("aurora");
+  const [tpl, setTplS] = useState<TemplateId>("terminal");
   const [theme, setThemeS] = useState<ThemeId>("dark");
   const [mounted, setMounted] = useState(false);
   const [proj, setProj] = useState<number | null>(null);

@@ -6,9 +6,15 @@ import { profile } from "@/lib/data";
 import { useApp } from "@/lib/store";
 import { openMail, telUrl, mailtoUrl } from "@/lib/contact";
 
+/** Full-body cut-out portrait. Size it with a height class (e.g. h-[480px]); width follows the ratio. */
 export function Photo({ className = "", alt }: { className?: string; alt?: string }) {
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img src={profile.cutout} alt={alt ?? profile.name} width={820} height={989} className={className} draggable={false} />;
+  return (
+    <span className={`block w-fit ${className}`}>
+      <span aria-hidden className="pointer-events-none absolute -bottom-1 left-1/2 h-5 w-[130%] -translate-x-1/2 rounded-[50%] bg-black/45 blur-lg" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={profile.cutout} alt={alt ?? profile.name} width={404} height={1362} className="relative h-full w-auto [filter:drop-shadow(0_14px_22px_rgba(0,0,0,.4))]" draggable={false} />
+    </span>
+  );
 }
 
 export function Faq({ cls = "" }: { cls?: string }) {

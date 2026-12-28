@@ -126,7 +126,7 @@ export default function Terminal() {
           </div>
           <div className="relative h-[380px] sm:h-[460px]">
             <Scene className="absolute inset-0" />
-            <Photo className="absolute bottom-0 right-0 z-10 w-44 [filter:drop-shadow(0_0_18px_color-mix(in_srgb,var(--accent)_55%,transparent))] sm:w-56" />
+            <Photo className="absolute bottom-0 right-2 z-10 h-[330px] sm:right-8 sm:h-[430px]" />
             <div className="absolute left-0 top-2 text-[11px] text-muted"><div>lat 12.37 · lon -1.52</div><div className="text-accent">{profile.location}</div></div>
           </div>
         </section>

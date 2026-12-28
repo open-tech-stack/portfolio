@@ -52,7 +52,7 @@ export default function Glass() {
               <div className="relative mx-auto w-full max-w-xs">
                 <div className="absolute inset-x-0 bottom-0 top-16 rounded-[2rem] bg-gradient-to-b from-accent/40 to-accent2/20 shadow-[0_0_70px_-10px_var(--accent)]" />
                 <div className="absolute inset-x-0 bottom-0 top-16 rounded-[2rem] border border-accent/40" />
-                <Photo className="relative z-10 w-full [filter:drop-shadow(0_18px_28px_rgba(0,0,0,.5))]" />
+                <Photo className="relative z-10 mx-auto h-[420px] sm:h-[500px]" />
                 <div className={`${panel} absolute -left-4 bottom-10 z-20 w-44 !rounded-2xl p-3 [animation:floaty_5s_ease-in-out_infinite]`}>
                   <div className="text-[10px] uppercase tracking-widest text-muted">Full-Stack</div>
                   <div className="mt-1.5 h-1.5 rounded-full bg-line"><div className="h-full w-[92%] rounded-full bg-accent" /></div>

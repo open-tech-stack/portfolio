@@ -9,7 +9,7 @@ export const profile = {
   github: "https://github.com/open-tech-stack",
   site: "https://opennumeric.com",
   photo: "/images/profile.jpg",
-  cutout: "/images/profile-cutout.webp",
+  cutout: "/images/profile-full.webp",
   phones: ["+226 61 78 03 91", "+226 65 03 37 42"],
   whatsapp: "22661780391",
   cv: { fr: "/cv/Nestor-COMPAORE-CV-FR.pdf", en: "/cv/Nestor-COMPAORE-CV-EN.pdf" },
@@ -491,14 +491,12 @@ export const ui = {
   },
 };
 
-export type TemplateId = "aurora" | "glass" | "neon" | "bento" | "terminal" | "soft";
+export type TemplateId = "terminal" | "aurora" | "glass";
 export const templates: { id: TemplateId; name: string; tag: Record<Lang, string>; swatch: [string, string] }[] = [
+  { id: "terminal", name: "Terminal", tag: { fr: "Code & données", en: "Code & data" }, swatch: ["#05080a", "#34f5a0"] },
   { id: "aurora", name: "Aurora", tag: { fr: "Pro & chaleureux", en: "Pro & warm" }, swatch: ["#0b1020", "#ff8a2b"] },
   { id: "glass", name: "Glass", tag: { fr: "Verre futuriste", en: "Futuristic glass" }, swatch: ["#04101c", "#22e0ff"] },
-  { id: "neon", name: "Neon", tag: { fr: "Galaxie néon", en: "Neon galaxy" }, swatch: ["#08041a", "#7c5cff"] },
-  { id: "bento", name: "Bento", tag: { fr: "Grille éditoriale", en: "Editorial grid" }, swatch: ["#0b0b0b", "#ffd60a"] },
-  { id: "terminal", name: "Terminal", tag: { fr: "Code & données", en: "Code & data" }, swatch: ["#05080a", "#34f5a0"] },
-  { id: "soft", name: "Soft", tag: { fr: "Doux & minimal", en: "Soft & minimal" }, swatch: ["#f2effb", "#7c4dff"] },
+
 ];
 export type ThemeId = "dark" | "light" | "blue";
 export const themes: ThemeId[] = ["dark", "light", "blue"];

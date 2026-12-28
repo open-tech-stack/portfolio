@@ -74,3 +74,6 @@ Compatible Vercel (importer le dépôt, aucune configuration). Next.js **15.5.31
 - **Terminal** : shell interactif (`help`, `open 1`, `theme blue`, `lang en`, `template 6`, `cv`, `mail`, `sudo hire me`, historique ↑/↓, Tab).
 - **Soft** : refonte colorée (mesh animé, orbes 3D vitrifiés, dégradés arc-en-ciel).
 - Expérience affichée : **2+ ans**.
+
+## Modèles
+3 modèles : **Terminal** (par défaut), **Aurora**, **Glass**. Photo : `public/images/profile-full.webp` (corps entier, fond transparent). Navbar toujours fixe (le wrapper de transition n'applique plus de `filter` après l'animation).

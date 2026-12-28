@@ -50,9 +50,9 @@ export default function Aurora() {
           </div>
           <div className="relative mx-auto w-full max-w-[22rem] lg:max-w-md">
             <Tilt max={6} className="rounded-[2rem]">
-              <div className="absolute inset-x-4 bottom-4 top-12 rounded-[40%_40%_2rem_2rem] bg-gradient-to-b from-accent/70 via-accent/30 to-accent2/20 shadow-[0_0_80px_-10px_var(--accent)]" />
+              <div className="absolute inset-x-0 bottom-4 top-12 rounded-[40%_40%_2rem_2rem] bg-gradient-to-b from-accent/70 via-accent/30 to-accent2/20 shadow-[0_0_80px_-10px_var(--accent)]" />
               <motion.div animate={{ rotate: 360 }} transition={{ duration: 30, repeat: Infinity, ease: "linear" }} className="absolute inset-0 m-auto h-[88%] w-[88%] rounded-full border border-dashed border-accent/40" />
-              <Photo className="relative z-10 mx-auto w-[92%] [filter:drop-shadow(0_20px_30px_rgba(0,0,0,.45))]" />
+              <Photo className="relative z-10 mx-auto mb-2 h-[440px] sm:h-[540px]" />
               <div className="absolute -bottom-6 left-1/2 z-20 grid w-[96%] -translate-x-1/2 grid-cols-3 divide-x divide-line rounded-2xl border border-line bg-bg/85 p-3 text-center backdrop-blur-xl">
                 {c.stats.slice(0, 3).map((s) => (
                   <div key={s.label} className="px-1">
