@@ -61,3 +61,16 @@ Compatible Vercel (importer le dépôt, aucune configuration). Next.js **15.5.31
 ## Licence
 
 © Nestor COMPAORE — tous droits réservés.
+
+## Mise à jour — navigation, réalisations, contact
+
+- **Navbar** par modèle avec section active (scroll-spy), survols animés, menu mobile plein écran (hamburger).
+- **Langue / Thème** : menus déroulants (desktop : barre en haut à droite ; mobile : dans le menu).
+- **Photo** détourée (`public/images/profile-cutout.webp`).
+- **Contact** : 2 numéros (`lib/data.ts` → `profile.phones`), WhatsApp, formulaire (WhatsApp ou e-mail). L'e-mail s'ouvre dans un **nouvel onglet** (Gmail) sur ordinateur, dans l'app mail sur mobile.
+- **Réalisations** : clic → fiche détaillée (description, stack, lien *live*, lien GitHub, ≥ 3 écrans). Dans `lib/data.ts`, champs `github`, `live`, `screens` ; déposez vos captures dans `public/projects/<slug>/` et listez-les dans `screens` (sinon des aperçus illustratifs sont affichés).
+- **Boutons flottants** : WhatsApp + téléchargement du CV (FR/EN, fichiers dans `public/cv/`).
+- **Palette de commandes** : `Ctrl/Cmd + K` ou `/`.
+- **Terminal** : shell interactif (`help`, `open 1`, `theme blue`, `lang en`, `template 6`, `cv`, `mail`, `sudo hire me`, historique ↑/↓, Tab).
+- **Soft** : refonte colorée (mesh animé, orbes 3D vitrifiés, dégradés arc-en-ciel).
+- Expérience affichée : **2+ ans**.

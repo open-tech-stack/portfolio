@@ -20,7 +20,7 @@ export function Reveal({ children, delay = 0, y = 32, className = "", ...rest }:
 }
 
 /** 3D tilt following the pointer + spotlight position variables (.spot). */
-export function Tilt({ children, className = "", max = 10, style }: { children: ReactNode; className?: string; max?: number; style?: React.CSSProperties }) {
+export function Tilt({ children, className = "", max = 10, style, onClick, label }: { children: ReactNode; className?: string; max?: number; style?: React.CSSProperties; onClick?: () => void; label?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const rx = useSpring(useMotionValue(0), { stiffness: 200, damping: 18 });
   const ry = useSpring(useMotionValue(0), { stiffness: 200, damping: 18 });
@@ -45,7 +45,8 @@ export function Tilt({ children, className = "", max = 10, style }: { children: 
       onMouseMove={onMove}
       onMouseLeave={reset}
       style={{ rotateX: rx, rotateY: ry, transformPerspective: 900, transformStyle: "preserve-3d", ...style }}
-      className={`spot ${className}`}
+      className={`spot ${onClick ? "cursor-pointer" : ""} ${className}`}
+      {...(onClick ? { onClick, role: "button", tabIndex: 0, "aria-label": label, onKeyDown: (e: React.KeyboardEvent) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onClick()) } : {})}
     >
       {children}
     </motion.div>
@@ -187,7 +188,12 @@ export function SceneCanvas({ children, className = "", camera = [0, 0, 6] as [n
 }
 
 export function useScrollSpy(ids: string[]) {
-  const [active, setActive] = useState(ids[0]);
+  const [active, setActive] = useState<string | null>(null);
+  useEffect(() => {
+    const top = () => window.scrollY < 240 && setActive(null);
+    window.addEventListener("scroll", top, { passive: true });
+    return () => window.removeEventListener("scroll", top);
+  }, []);
   useEffect(() => {
     const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(

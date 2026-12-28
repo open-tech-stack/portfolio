@@ -1,10 +1,13 @@
 "use client";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
-import { ChevronLeft, ChevronRight, Droplet, LayoutGrid, Moon, Sun, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, LayoutGrid, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { flushSync } from "react-dom";
-import { templates, themes, type TemplateId, type ThemeId, type Lang } from "@/lib/data";
+import { templates, type TemplateId } from "@/lib/data";
 import { useApp } from "@/lib/store";
+import { LangMenu, SearchButton, ThemeMenu } from "./Controls";
+import { Fab } from "./Fab";
+import { CommandPalette } from "./CommandPalette";
+import { ProjectModal } from "./ProjectModal";
 
 type Ov = { to: TemplateId; x: number; y: number; n: number } | null;
 
@@ -69,7 +72,7 @@ function CursorFX() {
 }
 
 export function Shell({ children }: { children: React.ReactNode }) {
-  const { tpl, setTpl, theme, setTheme, lang, setLang, t, mounted } = useApp();
+  const { tpl, setTpl, lang, t, mounted, registerSwitch } = useApp();
   const [ov, setOv] = useState<Ov>(null);
   const [menu, setMenu] = useState(false);
   const busy = useRef(false);
@@ -107,58 +110,24 @@ export function Shell({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("keydown", k);
   }, [step]);
 
-  const changeTheme = (th: ThemeId, e: React.MouseEvent) => {
-    if (th === theme) return;
-    type VT = { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
-    const doc = document as unknown as VT;
-    const apply = () => {
-      document.documentElement.dataset.theme = th;
-      setTheme(th);
-    };
-    if (!doc.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return apply();
-    const x = e.clientX;
-    const y = e.clientY;
-    const rad = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    const vt = doc.startViewTransition(() => flushSync(apply));
-    vt.ready.then(() =>
-      document.documentElement.animate(
-        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${rad}px at ${x}px ${y}px)`] },
-        { duration: 800, easing: "cubic-bezier(.65,0,.35,1)", pseudoElement: "::view-transition-new(root)" },
-      ),
-    );
-  };
+  useEffect(() => { registerSwitch(go); }, [go, registerSwitch]);
 
   const cur = templates[idx];
   const target = ov ? templates.find((x) => x.id === ov.to)! : null;
-  const icons = { dark: Moon, light: Sun, blue: Droplet } as const;
-  const langs: Lang[] = ["fr", "en"];
 
   return (
     <div className="overflow-x-clip" style={{ opacity: mounted ? 1 : 0, transition: "opacity .5s" }}>
       <CursorFX />
 
-      {/* language + theme toolbar */}
-      <div className="fixed right-3 top-3 z-[70] flex items-center gap-2 sm:right-5 sm:top-4">
-        <div className="flex rounded-full border border-line bg-bg/70 p-1 backdrop-blur-xl" role="group" aria-label={t.language}>
-          {langs.map((l) => (
-            <button key={l} onClick={() => setLang(l)} aria-pressed={lang === l} className="relative rounded-full px-3 py-1.5 text-xs font-semibold uppercase tracking-wider">
-              {lang === l && <motion.span layoutId="langpill" className="absolute inset-0 rounded-full bg-accent" transition={{ type: "spring", stiffness: 400, damping: 30 }} />}
-              <span className={`relative ${lang === l ? "text-on" : "text-muted"}`}>{l}</span>
-            </button>
-          ))}
-        </div>
-        <div className="flex rounded-full border border-line bg-bg/70 p-1 backdrop-blur-xl" role="group" aria-label={t.theme}>
-          {themes.map((th) => {
-            const I = icons[th];
-            return (
-              <button key={th} onClick={(e) => changeTheme(th, e)} aria-pressed={theme === th} aria-label={t[th]} title={t[th]} className="relative grid h-8 w-8 place-items-center rounded-full">
-                {theme === th && <motion.span layoutId="themepill" className="absolute inset-0 rounded-full bg-accent" transition={{ type: "spring", stiffness: 400, damping: 30 }} />}
-                <I size={15} className={`relative ${theme === th ? "text-on" : "text-muted"}`} />
-              </button>
-            );
-          })}
-        </div>
+      {/* language + theme + search toolbar (desktop). On mobile these live in the menu sheet. */}
+      <div className="fixed right-5 top-3 z-[70] hidden items-center gap-2 lg:flex">
+        <SearchButton icon />
+        <LangMenu btn="hint" />
+        <ThemeMenu btn="icon" />
       </div>
+      <Fab />
+      <CommandPalette />
+      <ProjectModal />
 
       {/* template switcher */}
       <div className="fixed bottom-4 left-1/2 z-[80] -translate-x-1/2">
@@ -207,7 +176,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.94 }}
             aria-label={`${t.next} — ${cur.name}`}
-            className="relative flex h-11 min-w-[168px] items-center gap-3 overflow-hidden rounded-full bg-accent px-4 text-on"
+            className="relative flex h-11 min-w-[132px] items-center gap-2 overflow-hidden rounded-full bg-accent px-3 text-on sm:min-w-[168px] sm:gap-3 sm:px-4"
           >
             <span className="relative grid h-6 w-6 place-items-center rounded-md bg-on/15">
               <Cube />
@@ -227,10 +196,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <ChevronRight size={16} className="ml-auto" />
             <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent [animation:shine_3s_ease-in-out_infinite]" />
           </motion.button>
-          <button onClick={() => step(1)} aria-label={t.next} className="sr-only">
-            {t.next}
-          </button>
-          <button onClick={() => setMenu((m) => !m)} aria-label={t.chooseTemplate} aria-expanded={menu} className="grid h-10 w-10 place-items-center rounded-full text-muted transition hover:bg-card hover:text-fg">
+                    <button onClick={() => setMenu((m) => !m)} aria-label={t.chooseTemplate} aria-expanded={menu} className="grid h-10 w-10 place-items-center rounded-full text-muted transition hover:bg-card hover:text-fg">
             <LayoutGrid size={17} />
           </button>
         </div>

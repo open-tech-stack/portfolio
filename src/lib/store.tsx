@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { content, ui, templates, themes, type Lang, type TemplateId, type ThemeId } from "./data";
 
 type Ctx = {
@@ -12,6 +12,13 @@ type Ctx = {
   c: (typeof content)["fr"];
   t: (typeof ui)["fr"];
   mounted: boolean;
+  proj: number | null;
+  setProj: (i: number | null) => void;
+  palette: boolean;
+  setPalette: (b: boolean) => void;
+  /** Animated template switch (registered by <Shell/>). */
+  switchTemplate: (t: TemplateId) => void;
+  registerSwitch: (fn: (t: TemplateId) => void) => void;
 };
 
 const AppCtx = createContext<Ctx | null>(null);
@@ -22,6 +29,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [tpl, setTplS] = useState<TemplateId>("aurora");
   const [theme, setThemeS] = useState<ThemeId>("dark");
   const [mounted, setMounted] = useState(false);
+  const [proj, setProj] = useState<number | null>(null);
+  const [palette, setPalette] = useState(false);
+  const swRef = useRef<(t: TemplateId) => void>(() => {});
+  const switchTemplate = useCallback((t: TemplateId) => swRef.current(t), []);
+  const registerSwitch = useCallback((fn: (t: TemplateId) => void) => { swRef.current = fn; }, []);
 
   useEffect(() => {
     try {
@@ -53,8 +65,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const setTheme = useCallback((t: ThemeId) => setThemeS(t), []);
 
   const value = useMemo<Ctx>(
-    () => ({ lang, setLang, tpl, setTpl, theme, setTheme, c: content[lang], t: ui[lang], mounted }),
-    [lang, tpl, theme, mounted, setLang, setTpl, setTheme],
+    () => ({ lang, setLang, tpl, setTpl, theme, setTheme, c: content[lang], t: ui[lang], mounted, proj, setProj, palette, setPalette, switchTemplate, registerSwitch }),
+    [lang, tpl, theme, mounted, proj, palette, setLang, setTpl, setTheme, switchTemplate, registerSwitch],
   );
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
 }

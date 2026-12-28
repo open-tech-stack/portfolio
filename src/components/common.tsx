@@ -1,13 +1,14 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown, Github, Globe, Mail, MapPin } from "lucide-react";
+import { ChevronDown, Github, Globe, Mail, MapPin, Phone } from "lucide-react";
 import { useState } from "react";
 import { profile } from "@/lib/data";
 import { useApp } from "@/lib/store";
+import { openMail, telUrl, mailtoUrl } from "@/lib/contact";
 
 export function Photo({ className = "", alt }: { className?: string; alt?: string }) {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={profile.photo} alt={alt ?? profile.name} width={720} height={720} className={className} draggable={false} />;
+  return <img src={profile.cutout} alt={alt ?? profile.name} width={820} height={989} className={className} draggable={false} />;
 }
 
 export function Faq({ cls = "" }: { cls?: string }) {
@@ -38,29 +39,64 @@ export function Faq({ cls = "" }: { cls?: string }) {
 
 export function ContactRows({ cls = "" }: { cls?: string }) {
   const { t } = useApp();
-  const rows = [
-    { i: Mail, l: t.email, v: profile.email, h: `mailto:${profile.email}` },
-    { i: MapPin, l: t.location, v: profile.location, h: undefined },
-    { i: Github, l: "GitHub", v: "open-tech-stack", h: profile.github },
-    { i: Globe, l: "Open Numeric", v: "opennumeric.com", h: profile.site },
-  ];
+  const chip = "grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-card text-accent transition group-hover:bg-accent group-hover:text-on";
+  const lbl = "block text-[11px] uppercase tracking-widest text-muted";
+  const val = "block truncate text-sm font-medium";
   return (
     <ul className={`space-y-3 ${cls}`}>
-      {rows.map(({ i: I, l, v, h }) => (
-        <li key={l}>
-          <a {...(h ? { href: h, target: h.startsWith("http") ? "_blank" : undefined, rel: "noopener noreferrer" } : {})} className="group flex items-center gap-3">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-card text-accent transition group-hover:bg-accent group-hover:text-on">
-              <I size={17} />
-            </span>
-            <span className="min-w-0">
-              <span className="block text-[11px] uppercase tracking-widest text-muted">{l}</span>
-              <span className="block truncate text-sm font-medium">{v}</span>
-            </span>
+      <li>
+        <a href={mailtoUrl()} onClick={(e) => { if (!matchMedia("(pointer: coarse)").matches) { e.preventDefault(); openMail(); } }} className="group flex items-center gap-3">
+          <span className={chip}><Mail size={17} /></span>
+          <span className="min-w-0"><span className={lbl}>{t.email}</span><span className={val}>{profile.email}</span></span>
+        </a>
+      </li>
+      {profile.phones.map((ph) => (
+        <li key={ph}>
+          <a href={telUrl(ph)} className="group flex items-center gap-3">
+            <span className={chip}><Phone size={17} /></span>
+            <span className="min-w-0"><span className={lbl}>{t.phone}</span><span className={val}>{ph}</span></span>
           </a>
         </li>
       ))}
+      <li className="flex items-center gap-3">
+        <span className={chip.replace("group-hover:bg-accent group-hover:text-on", "")}><MapPin size={17} /></span>
+        <span className="min-w-0"><span className={lbl}>{t.location}</span><span className={val}>{profile.location}</span></span>
+      </li>
+      {[[Github, "GitHub", "open-tech-stack", profile.github], [Globe, "Open Numeric", "opennumeric.com", profile.site]].map(([I, l, v, h]) => {
+        const Ic = I as typeof Mail;
+        return (
+          <li key={l as string}>
+            <a href={h as string} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-3">
+              <span className={chip}><Ic size={17} /></span>
+              <span className="min-w-0"><span className={lbl}>{l as string}</span><span className={val}>{v as string}</span></span>
+            </a>
+          </li>
+        );
+      })}
     </ul>
   );
+}
+
+export function MailButton({ className = "", children }: { className?: string; children: React.ReactNode }) {
+  return (
+    <a href={mailtoUrl()} onClick={(e) => { if (!matchMedia("(pointer: coarse)").matches) { e.preventDefault(); openMail(); } }} className={className}>{children}</a>
+  );
+}
+
+/** Project filter chips. Returns [list (with original index), bar]. */
+export function useProjectFilter() {
+  const { c, t } = useApp();
+  const [f, setF] = useState("all");
+  const tags = Array.from(new Set(c.projects.map((p) => p.tag)));
+  const list = c.projects.map((p, i) => ({ p, i })).filter(({ p }) => f === "all" || p.tag === f);
+  const bar = (cls: { wrap?: string; on: string; off: string }) => (
+    <div className={`flex flex-wrap gap-2 ${cls.wrap ?? ""}`} role="tablist">
+      {[["all", t.all], ...tags.map((x) => [x, x])].map(([v, l]) => (
+        <button key={v} role="tab" aria-selected={f === v} onClick={() => setF(v)} className={`rounded-full px-4 py-1.5 text-xs font-bold transition active:scale-95 ${f === v ? cls.on : cls.off}`}>{l}</button>
+      ))}
+    </div>
+  );
+  return { list, bar, filter: f };
 }
 
 export function Footer({ cls = "" }: { cls?: string }) {

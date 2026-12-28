@@ -118,7 +118,7 @@ export function GlassScene({ className = "" }: { className?: string }) {
         <Lightformer form="ring" intensity={3} position={[-4, 0, 2]} scale={3} color={accent} />
         <Lightformer form="rect" intensity={2.5} position={[4, -2, 2]} scale={[2, 6, 1]} color={accent2} />
       </Environment>
-      <group scale={1.35}>
+      <group scale={1.05}>
       <Rig k={0.45}>
         {(
           [
@@ -266,27 +266,35 @@ export function TerminalScene({ className = "" }: { className?: string }) {
   );
 }
 
-/* 6 — Soft: pastel glossy orbs */
+/* 6 — Soft: vivid glossy candy orbs with sparkles */
+const CANDY = ["#ff4fa3", "#35e0ff", "#ffb02e", "#8b5cff", "#3dff9a"];
 export function SoftScene({ className = "" }: { className?: string }) {
-  const { accent, accent2 } = useCssColors();
   return (
     <SceneCanvas className={className} camera={[0, 0, 7]}>
-      <ambientLight intensity={1.1} />
-      <directionalLight position={[3, 5, 4]} intensity={2.2} />
+      <ambientLight intensity={0.9} />
+      <directionalLight position={[3, 5, 4]} intensity={2.4} />
+      <pointLight position={[-4, -2, 3]} intensity={30} color="#ffffff" />
+      <Environment resolution={64}>
+        <Lightformer form="rect" intensity={3} position={[0, 4, 3]} scale={[8, 3, 1]} />
+        <Lightformer form="ring" intensity={2} color="#ff9ad5" position={[-4, 0, 2]} scale={4} />
+        <Lightformer form="rect" intensity={2} color="#7fe8ff" position={[4, -1, 2]} scale={[3, 6, 1]} />
+      </Environment>
+      <Particles count={260} radius={5} size={0.09} color="#ffffff" speed={0.03} />
       <Rig k={0.6}>
         {(
           [
-            [-2.6, 1.2, 0, 1.2, accent],
-            [2.6, -0.8, -0.5, 1.6, accent2],
-            [0.3, 2.1, -1, 0.6, accent2],
-            [-1.4, -1.8, 0.5, 0.8, accent],
-            [3.3, 1.8, -1, 0.5, accent],
-          ] as [number, number, number, number, string][]
+            [-2.7, 1.3, 0, 1.15, 0],
+            [2.7, -0.9, -0.5, 1.5, 1],
+            [0.4, 2.2, -1, 0.62, 2],
+            [-1.5, -1.9, 0.5, 0.85, 3],
+            [3.4, 1.9, -1, 0.5, 4],
+            [-3.6, -0.4, -1, 0.45, 2],
+          ] as [number, number, number, number, number][]
         ).map(([x, y, z, s, c], i) => (
-          <Float key={i} speed={1.4 + i * 0.3} floatIntensity={2.5} rotationIntensity={0.5}>
+          <Float key={i} speed={1.4 + i * 0.3} floatIntensity={2.5} rotationIntensity={0.6}>
             <mesh position={[x, y, z]} scale={s}>
-              <sphereGeometry args={[1, 48, 48]} />
-              <meshPhysicalMaterial color={c} roughness={0.15} clearcoat={1} clearcoatRoughness={0.1} metalness={0.05} />
+              {i % 3 === 1 ? <torusKnotGeometry args={[0.7, 0.28, 140, 20]} /> : <sphereGeometry args={[1, 48, 48]} />}
+              <meshPhysicalMaterial color={CANDY[c]} roughness={0.12} clearcoat={1} clearcoatRoughness={0.05} metalness={0.1} emissive={CANDY[c]} emissiveIntensity={0.25} envMapIntensity={1.4} />
             </mesh>
           </Float>
         ))}
