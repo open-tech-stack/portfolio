@@ -14,7 +14,7 @@ export function Photo({ className = "", alt, shape = "arch" }: { className?: str
       <span aria-hidden className="absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_30%,color-mix(in_srgb,var(--accent)_55%,transparent),transparent),linear-gradient(180deg,color-mix(in_srgb,var(--accent)_28%,var(--bg)),color-mix(in_srgb,var(--accent2)_30%,var(--bg)))]" />
       <span aria-hidden className="absolute inset-0 opacity-25 [background-image:radial-gradient(var(--fg)_1px,transparent_1px)] [background-size:14px_14px]" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={profile.cutout} alt={alt ?? profile.name} width={399} height={469} className="absolute bottom-0 left-1/2 h-[92%] w-auto max-w-none -translate-x-1/2" draggable={false} />
+      <img src={profile.cutout} alt={alt ?? profile.name} width={1157} height={1359} className="absolute bottom-0 left-1/2 h-[92%] w-auto max-w-none -translate-x-1/2" draggable={false} />
     </span>
   );
 }
